@@ -1,70 +1,52 @@
-# ⚡ NeuraBash
+# NeuraBash
 
-**The AI terminal for developers.**
+**An AI chat that lives in your terminal and talks like a senior engineer: short answers, no browser tab.**
 
-NeuraBash is a lightweight, developer-first AI assistant that lives in your terminal — not your browser. It's built for speed, focus, and zero distractions. Why waste memory on a Chrome tab when you can run AI directly in your command line?
+![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-4a3421)
 
-> AI meets Bash — minimal RAM, maximum productivity.
+Why spend memory on a Chrome tab when you can ask from the command line? NeuraBash runs in the
+terminal, uses OpenAI online or a local model offline, and has two built-in tools for reading code.
 
----
+## What it does
 
-## 🚀 Features
+- **Two modes**: online with OpenAI (`gpt-4o-mini`), or offline through [Ollama](https://ollama.ai)
+  using a local `codellama` model
+- **Short, direct answers**, tuned to sound like a senior engineer and not a manual
+- **`/analyze <path>`**: summarize a repo or folder
+- **`/explain <file>`**: explain a code file in plain English
+- **Chat history** you can view and clear (`/history`, `/clear`)
 
-| Feature | Description |
-|---|---|
-| **Dual AI Modes** | Run online with OpenAI GPT-4, or fully offline with Ollama / local LLMs |
-| **Code-Focused Chat** | Talks like a senior dev, not a generic chatbot |
-| **Repo Analyzer** | Scans a codebase and generates summaries and insights |
-| **Code Explainer** | Explains files or functions in plain, concise English |
-| **Auto Test Generator** | Creates unit tests automatically using `pytest` |
-| **Architecture Visualizer** | Builds ASCII or graph-based architecture maps |
-| **Lightweight** | Runs entirely in your terminal — no browser, no lag |
+## Run it
 
----
-
-## 📦 Installation
+Needs Python 3.8 or newer.
 
 ```bash
-git clone https://github.com/<your-username>/neurabash.git
+git clone https://github.com/mountstorm/neurabash.git
 cd neurabash
 pip install -e .
+neurabash
 ```
 
----
+At the prompt, choose `online` or `offline`, then chat. Type `/help` for commands.
 
-## 🛠️ Usage
+**Online mode** needs an OpenAI key:
 
 ```bash
-neurabash chat                # Start an interactive AI chat session
-neurabash analyze <path>      # Analyze a repo or file
-neurabash explain <file>      # Explain a specific file or function
-neurabash test <file>         # Generate pytest unit tests
-neurabash map                 # Visualize project architecture
+export OPENAI_API_KEY="your-key-here"
 ```
 
-> Replace the above with your actual CLI commands once finalized.
-
----
-
-## ⚙️ Configuration
-
-NeuraBash supports two modes:
-
-- **Online mode** — uses OpenAI's GPT-4 API. Requires an `OPENAI_API_KEY` environment variable.
-- **Offline mode** — uses a local LLM via [Ollama](https://ollama.ai). No API key or internet connection required.
+**Offline mode** needs Ollama installed and a model pulled:
 
 ```bash
-export OPENAI_API_KEY="your-key-here"   # for online mode
+ollama pull codellama
 ```
 
----
+## Known limitations
 
-## 🤝 Contributing
+- **There is one command, not several.** Everything runs inside the chat session through slash
+  commands. There is no `neurabash analyze` subcommand yet.
+- **Models are hard-coded**: `gpt-4o-mini` online and `codellama` offline.
+- **Test generation and architecture maps are not built.** They were planned and are not in the code.
+- **Offline mode shells out to `ollama run`**, so Ollama has to be on your `PATH`.
 
-Contributions, issues, and feature requests are welcome. Feel free to open a pull request or issue on GitHub.
-
----
-
-## 📄 License
-
-MIT
+Made by [Muzaffar Khaydarov](https://github.com/mountstorm).
